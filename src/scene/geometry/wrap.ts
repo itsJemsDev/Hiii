@@ -46,8 +46,8 @@ export function createPleatedWrapGeometry(opts: PleatedConeOptions): THREE.Buffe
       const u = ix / radialSegs;
       const theta = u * Math.PI * 2;
 
-      // Crisp folded floral paper pleats, stronger near top rim and gently softened at waist
-      const pleatEnv = 0.25 + 0.75 * Math.pow(v, 0.85);
+      // Crisp folded floral paper pleats, pinched tightly at waist and flaring gracefully near top rim
+      const pleatEnv = 0.08 + 0.92 * Math.pow(v, 1.05);
       const sharpPleat =
         Math.sin(theta * opts.pleatFreq + phase) * 0.65 +
         Math.sin(theta * (opts.pleatFreq * 2 - 1) - phase * 0.7) * 0.25 +

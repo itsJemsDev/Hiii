@@ -32,13 +32,13 @@ const FRAGMENT_SHADER = /* glsl */ `
     float centerGlow = pow(max(0.0, 1.0 - abs(dir.y - 0.08) * 1.45), 2.4);
     float horizonHaze = exp(-abs(dir.y + 0.14) * 4.5);
 
-    vec3 voidColor = vec3(0.011, 0.013, 0.022);
-    vec3 indigoAura = vec3(0.032, 0.068, 0.165);
-    vec3 sapphireWhisper = vec3(0.04, 0.14, 0.36);
+    vec3 voidColor = vec3(0.022, 0.011, 0.018);
+    vec3 roseAura = vec3(0.165, 0.036, 0.102);
+    vec3 pinkWhisper = vec3(0.32, 0.06, 0.19);
 
     float pulse = 0.94 + 0.06 * sin(uTime * 0.4);
-    vec3 col = mix(voidColor, indigoAura, centerGlow * 0.58 * uReveal * pulse);
-    col += sapphireWhisper * horizonHaze * 0.16 * uReveal;
+    vec3 col = mix(voidColor, roseAura, centerGlow * 0.56 * uReveal * pulse);
+    col += pinkWhisper * horizonHaze * 0.16 * uReveal;
 
     // Gentle dithering prevents 8-bit gradient banding on dark screens
     col += (hash(gl_FragCoord.xy) - 0.5) * 0.006;
@@ -72,7 +72,7 @@ const RAY_FRAGMENT = /* glsl */ `
     float verticalFade = smoothstep(0.0, 0.45, vUv.y) * smoothstep(1.0, 0.25, vUv.y);
     float shimmer = 0.85 + 0.15 * sin(uTime * 0.65 + vUv.x * 12.0);
     float alpha = edgeFade * verticalFade * 0.045 * uReveal * shimmer;
-    vec3 col = mix(vec3(0.18, 0.42, 0.96), vec3(1.0, 0.90, 0.78), vUv.y);
+    vec3 col = mix(vec3(0.95, 0.32, 0.62), vec3(1.0, 0.90, 0.86), vUv.y);
     gl_FragColor = vec4(col, alpha);
   }
 `;
@@ -104,9 +104,9 @@ export function Backdrop({ revealRef }: BackdropProps) {
     canvas.height = 256;
     const ctx = canvas.getContext('2d')!;
     const g = ctx.createRadialGradient(128, 128, 4, 128, 128, 128);
-    g.addColorStop(0.0, 'rgba(21, 94, 239, 0.16)');
-    g.addColorStop(0.32, 'rgba(22, 40, 82, 0.10)');
-    g.addColorStop(0.7, 'rgba(8, 12, 24, 0.03)');
+    g.addColorStop(0.0, 'rgba(236, 72, 153, 0.18)');
+    g.addColorStop(0.32, 'rgba(110, 26, 68, 0.11)');
+    g.addColorStop(0.7, 'rgba(28, 8, 18, 0.03)');
     g.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 256, 256);

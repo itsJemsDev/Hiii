@@ -21,7 +21,7 @@ export function Lighting({
   const keyLightRef = useRef<THREE.SpotLight>(null);
   const rimLightRef = useRef<THREE.DirectionalLight>(null);
   const fillLightRef = useRef<THREE.PointLight>(null);
-  const accentLightRef = useRef<THREE.PointLight>(null);
+  const frontBeautyRef = useRef<THREE.PointLight>(null);
   const hemiRef = useRef<THREE.HemisphereLight>(null);
 
   useFrame(() => {
@@ -30,50 +30,50 @@ export function Lighting({
     const py = pointerRef.current.y;
 
     if (hemiRef.current) {
-      hemiRef.current.intensity = 0.56 * l;
+      hemiRef.current.intensity = 0.92 * l;
     }
     if (keyLightRef.current) {
-      keyLightRef.current.intensity = 64 * l;
+      keyLightRef.current.intensity = 66 * l;
       keyLightRef.current.position.x = THREE.MathUtils.lerp(
         keyLightRef.current.position.x,
-        4.4 + px * 0.85,
+        4.2 + px * 0.85,
         0.05
       );
       keyLightRef.current.position.y = THREE.MathUtils.lerp(
         keyLightRef.current.position.y,
-        6.2 + py * 0.4,
+        6.0 + py * 0.4,
         0.05
       );
     }
     if (rimLightRef.current) {
-      rimLightRef.current.intensity = 2.75 * l;
+      rimLightRef.current.intensity = 2.4 * l;
       rimLightRef.current.position.x = THREE.MathUtils.lerp(
         rimLightRef.current.position.x,
-        -4.2 - px * 0.75,
+        -4.0 - px * 0.75,
         0.05
       );
     }
     if (fillLightRef.current) {
-      fillLightRef.current.intensity = 7.8 * l;
+      fillLightRef.current.intensity = 10.5 * l;
     }
-    if (accentLightRef.current) {
-      accentLightRef.current.intensity = 6.2 * l;
+    if (frontBeautyRef.current) {
+      frontBeautyRef.current.intensity = 14.0 * l;
     }
   });
 
   return (
     <>
-      <hemisphereLight ref={hemiRef} color="#6d8be0" groundColor="#140c14" intensity={0} />
+      <hemisphereLight ref={hemiRef} color="#f5c6dd" groundColor="#472034" intensity={0} />
 
-      {/* Warm golden-champagne cinematic key light */}
+      {/* Warm champagne key light shaping petals and upper collar */}
       <spotLight
         ref={keyLightRef}
-        position={[4.4, 6.2, 4.8]}
-        angle={0.48}
-        penumbra={0.88}
-        decay={1.85}
-        distance={18}
-        color="#ffedd4"
+        position={[4.2, 6.0, 4.9]}
+        angle={0.56}
+        penumbra={0.92}
+        decay={1.7}
+        distance={20}
+        color="#fff0dc"
         intensity={0}
         castShadow={shadows}
         shadow-mapSize={[shadowSize, shadowSize]}
@@ -82,66 +82,67 @@ export function Lighting({
         shadow-radius={3}
       />
 
-      {/* Cool sapphire-cobalt rim backlight inspired by #155EEF */}
+      {/* Soft rose-pink rim backlight defining outer paper & petal silhouettes */}
       <directionalLight
         ref={rimLightRef}
-        position={[-4.2, 3.8, -4.6]}
-        color="#5690ff"
+        position={[-4.0, 3.6, -4.4]}
+        color="#ff8ec4"
         intensity={0}
       />
 
-      {/* Delicate blush-rose fill lifting deep velvet crevices */}
+      {/* Side blush fill lifting deep folds evenly without flattening */}
       <pointLight
         ref={fillLightRef}
-        position={[-3.2, 1.2, 3.4]}
-        color="#f8b9c6"
-        distance={10}
-        decay={2}
+        position={[-3.6, 0.4, 3.2]}
+        color="#ffd0e4"
+        distance={12}
+        decay={1.8}
         intensity={0}
       />
 
-      {/* Lower sapphire ribbon rim kiss */}
+      {/* Soft front-lower beauty light illuminating the pink wrap pleats & satin ribbon bow */}
       <pointLight
-        ref={accentLightRef}
-        position={[2.4, -0.8, -2.6]}
-        color="#2a72ff"
-        distance={8}
-        decay={2}
+        ref={frontBeautyRef}
+        position={[0.7, -0.45, 4.9]}
+        color="#ffe8f3"
+        distance={12}
+        decay={1.6}
         intensity={0}
       />
 
-      {/* Compact procedural studio lightformers — zero external HDRI fetch */}
-      <Environment resolution={envResolution} frames={1} environmentIntensity={0.45}>
+      {/* Soft procedural studio lightformers */}
+      <Environment resolution={envResolution} frames={1} environmentIntensity={0.48}>
         <Lightformer
           form="ring"
-          intensity={1.9}
+          intensity={1.8}
           position={[0, 6, 1]}
           rotation={[Math.PI / 2, 0, 0]}
           scale={8}
-          color="#fff1de"
+          color="#fff4e6"
         />
         <Lightformer
           form="rect"
-          intensity={2.6}
+          intensity={2.2}
           position={[5, 3, 4]}
           rotation={[0, -Math.PI / 4, 0]}
           scale={[4, 6, 1]}
-          color="#ffe7c8"
+          color="#ffe8d4"
         />
         <Lightformer
           form="rect"
-          intensity={3.0}
+          intensity={2.4}
           position={[-5, 2, -3]}
           rotation={[0, Math.PI / 3, 0]}
           scale={[4, 7, 1]}
-          color="#4d8bff"
+          color="#ff8cc2"
         />
         <Lightformer
-          form="circle"
-          intensity={1.1}
-          position={[-3, -2, 3]}
-          scale={4}
-          color="#ffb8c8"
+          form="rect"
+          intensity={1.5}
+          position={[0, -1, 5]}
+          rotation={[0, Math.PI, 0]}
+          scale={[6, 4, 1]}
+          color="#ffd6e8"
         />
       </Environment>
     </>

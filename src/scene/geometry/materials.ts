@@ -43,11 +43,11 @@ export const TULIP_PALETTES: TulipPalette[] = [
     stamen: '#f4c542',
   },
   {
-    name: 'sapphire',
-    base: '#081f59',
-    mid: '#155eef',
-    edge: '#82b4ff',
-    sheen: '#a6cbff',
+    name: 'rosepink',
+    base: '#6e0d3d',
+    mid: '#ec4899',
+    edge: '#ffc2df',
+    sheen: '#ffd9ec',
     stamen: '#ffd25a',
   },
   {
@@ -125,7 +125,7 @@ export function createTulipMaterial(
     sheenRoughness: 0.34,
     sheenColor: new THREE.Color(palette.sheen),
     emissive: new THREE.Color(palette.mid),
-    emissiveIntensity: palette.name === 'sapphire' ? 0.18 : 0.1,
+    emissiveIntensity: palette.name === 'rosepink' ? 0.18 : 0.1,
     side: THREE.DoubleSide,
   });
 }

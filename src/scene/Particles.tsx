@@ -173,7 +173,7 @@ export function Particles({ revealRef, counts }: ParticlesProps) {
         0.62,
         0.09,
         0.15,
-        ['#4c8dff', '#155eef', '#8cbcff', '#b8d4ff']
+        ['#ff6eb4', '#ec4899', '#ffa8d2', '#ffd4ea']
       ),
       bokeh: createLayerGeometry(
         counts.bokeh,
@@ -186,7 +186,7 @@ export function Particles({ revealRef, counts }: ParticlesProps) {
         0.11,
         0.65,
         1.15,
-        ['#155eef', '#3a74df', '#f7b6c4', '#ffe1be']
+        ['#ec4899', '#e25e9e', '#f7b6c4', '#ffe1be']
       ),
     };
   }, [counts.pollen, counts.sparks, counts.bokeh]);

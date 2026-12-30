@@ -234,8 +234,8 @@ export function BouquetScene({
 
   return (
     <>
-      <color attach="background" args={['#030408']} />
-      <fogExp2 attach="fog" args={['#04060d', 0.048]} />
+      <color attach="background" args={['#070306']} />
+      <fogExp2 attach="fog" args={['#0b0408', 0.048]} />
 
       <Backdrop revealRef={envRevealRef} />
       <Lighting

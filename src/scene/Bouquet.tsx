@@ -213,7 +213,7 @@ export function Bouquet({
     const fmnMat = new THREE.MeshStandardMaterial({
       color: '#ffffff',
       roughness: 0.45,
-      emissive: new THREE.Color('#155eef'),
+      emissive: new THREE.Color('#ec4899'),
       emissiveIntensity: 0.36,
       side: THREE.DoubleSide,
     });
@@ -336,7 +336,7 @@ export function Bouquet({
         dummy.updateMatrix();
         fmnInstRef.current!.setMatrixAt(i, dummy.matrix);
         fmnCenterInstRef.current!.setMatrixAt(i, dummy.matrix);
-        color.set('#155eef').lerp(new THREE.Color('#70a8ff'), f.colorVariant * 0.72);
+        color.set('#ec4899').lerp(new THREE.Color('#ffb8da'), f.colorVariant * 0.72);
         fmnInstRef.current!.setColorAt(i, color);
       });
       fmnInstRef.current.instanceMatrix.needsUpdate = true;
