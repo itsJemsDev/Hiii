@@ -1,0 +1,328 @@
+:root {
+  --bg-void: #04050a;
+  --accent-blue: #155eef;
+  --accent-blue-soft: #6ba0ff;
+  --text-primary: rgba(244, 246, 252, 0.94);
+  --text-secondary: rgba(190, 200, 224, 0.68);
+  --glass-bg: rgba(10, 14, 24, 0.56);
+  --glass-border: rgba(130, 160, 220, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+.app-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #0c1428 0%, #05070e 52%, #020306 100%);
+}
+
+.canvas-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hud-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(28px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(28px, env(safe-area-inset-left));
+  transition: opacity 0.65s ease;
+}
+
+.hud-layer--intro {
+  opacity: 0;
+}
+
+.hud-layer--hidden .hud-fadeable {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+.hud-fadeable {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(26px, 3.6vw, 42px);
+  line-height: 1.04;
+  letter-spacing: 0.015em;
+  color: var(--text-primary);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.7);
+}
+
+.brand-author {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(15px, 1.5vw, 18px);
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  flex-shrink: 0;
+}
+
+.hud-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.control-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px;
+  max-width: 100%;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 3px;
+  flex-shrink: 0;
+  background: rgba(155, 180, 230, 0.18);
+}
+
+.dock-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dock-btn--icon {
+  width: 36px;
+  padding: 0;
+}
+
+.dock-btn--glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dock-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.dock-btn--active {
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(21, 94, 239, 0.88) 0%, rgba(16, 68, 186, 0.94) 100%);
+  border-color: rgba(110, 165, 255, 0.45);
+  box-shadow:
+    0 4px 14px rgba(21, 94, 239, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.dock-btn--active:hover {
+  background: linear-gradient(180deg, rgba(35, 108, 248, 0.94) 0%, rgba(21, 82, 206, 0.96) 100%);
+}
+
+.dock-btn--subtle-active {
+  color: var(--accent-blue-soft);
+  background: rgba(21, 94, 239, 0.16);
+  border-color: rgba(21, 94, 239, 0.35);
+}
+
+.webgl-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg-void);
+  color: var(--text-primary);
+}
+
+.webgl-fallback-card {
+  max-width: 400px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+}
+
+.webgl-fallback-card h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 24px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.webgl-fallback-card p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* Tablet & Mobile responsive refinements */
+@media (max-width: 680px) {
+  .hud-layer {
+    padding:
+      max(16px, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+  }
+
+  .brand-title {
+    font-size: 26px;
+  }
+
+  .brand-author {
+    font-size: 14px;
+  }
+
+  .control-dock {
+    width: 100%;
+    flex-wrap: wrap;
+    border-radius: 20px;
+    padding: 6px;
+    gap: 5px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .dock-group {
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .dock-divider {
+    display: none;
+  }
+
+  .dock-btn {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .dock-btn--icon {
+    width: 36px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-title {
+    font-size: 23px;
+  }
+
+  .dock-btn {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 10.5px;
+  }
+
+  .dock-btn-icon-prefix {
+    display: none;
+  }
+
+  .dock-btn--icon {
+    width: 34px;
+    padding: 0;
+  }
+}
